@@ -1,17 +1,41 @@
-# trainix
+# Trainix
 
-A new Flutter project.
+Trainix — учебное Android-приложение на Flutter, которое офлайн генерирует персональную тренировку в один клик. Пользователь выбирает цель, уровень, время, доступное оборудование и самочувствие, после чего приложение собирает тренировку из разминки, основного блока и заминки, запускает режим таймера и сохраняет завершённые тренировки в историю.
 
-## Getting Started
+## Скриншоты
 
-This project is a starting point for a Flutter application.
+Скриншоты будут добавлены после установки приложения на реальное Android-устройство.
 
-A few resources to get you started if this is your first Flutter project:
+## Технологии
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Flutter и Dart 3+
+- Provider для управления состоянием
+- SharedPreferences для локального хранения последних 20 тренировок
+- Offline-first архитектура без бэкенда и сетевых запросов
+- Android как целевая платформа MVP
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Как запустить
+
+```bash
+flutter pub get
+flutter run
+```
+
+Для сборки APK:
+
+```bash
+flutter build apk --release
+```
+
+Для демонстрации на реальном устройстве подключите Android-смартфон по USB, включите режим разработчика и USB-отладку, затем запустите `flutter run`.
+
+## Структура проекта
+
+- `lib/models/` — модели параметров пользователя, упражнения и тренировки.
+- `lib/data/` — локальная база упражнений.
+- `lib/services/` — генератор тренировок и сервис истории.
+- `lib/providers/` — состояние настроек, текущей и активной тренировки.
+- `lib/screens/` — экраны настроек, предпросмотра, таймера, завершения и истории.
+- `lib/widgets/` — переиспользуемые UI-компоненты.
+- `assets/images/exercises/` — зарезервированная папка для будущих изображений упражнений.
+- `android/` — существующий Android-проект Flutter, настроенный для `minSdk = 21`.
